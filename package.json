@@ -1,39 +1,15 @@
 {
-  "name": "class-wrapper",
-  "displayName": "Class Wrapper",
-  "description": "A VS Code extension",
-  "version": "0.0.1",
-  "publisher": "binlf",
-  "engines": {
-    "vscode": "^1.85.0"
-  },
-  "categories": [
-    "Other"
+  "name": "tailwind-wrap-monorepo",
+  "private": true,
+  "workspaces": [
+    "packages/*"
   ],
-  "activationEvents": [],
-  "main": "./dist/extension.js",
-  "contributes": {
-    "commands": [
-      {
-        "command": "class-wrapper.helloWorld",
-        "title": "Hello World"
-      }
-    ]
-  },
   "scripts": {
-    "vscode:prepublish": "bun run build",
-    "build": "rolldown -c rolldown.config.ts",
-    "watch": "rolldown -c rolldown.config.ts --watch",
-    "compile": "tsc -p ./",
-    "lint": "eslint src --ext ts"
+    "build": "bun run --filter '*' build",
+    "dev": "bun run --filter '*' dev",
+    "test": "bun run --filter '*' test"
   },
   "devDependencies": {
-    "@types/node": "^20.10.0",
-    "@types/vscode": "^1.85.0",
-    "@typescript-eslint/eslint-plugin": "^6.13.0",
-    "@typescript-eslint/parser": "^6.13.0",
-    "eslint": "^8.54.0",
-    "rolldown": "^1.0.0-beta.8",
     "typescript": "^5.3.0"
   }
 }
