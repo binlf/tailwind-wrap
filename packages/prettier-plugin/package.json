@@ -1,5 +1,5 @@
 {
-  "name": "prettier-plugin-tailwind-wrap",
+  "name": "@tailwind-wrap/prettier-plugin",
   "version": "0.1.0",
   "description": "A Prettier plugin that wraps long Tailwind CSS class names across multiple lines",
   "type": "module",

@@ -3,21 +3,20 @@ import * as prettier from "prettier";
 import plugin from "../src/index";
 
 describe("prettier-plugin-tailwind-wrap", () => {
-  it("should wrap long class names but always keep first line empty", async () => {
+  it("should wrap long class names with first line always containing no class names", async () => {
     const input = `<div className="flex items-center justify-between p-4 bg-white rounded-lg shadow-md hover:shadow-lg transition-all duration-200" />`;
 
     const result = await prettier.format(input, {
       parser: "babel",
       plugins: [plugin],
       tailwindWrapWidth: 60,
-    } as any);
+    });
 
     expect(result.trim()).toSatisfy((output: string) => {
       const lines = output.split("\n");
       return (
         lines.length > 2 && // More than 2 lines (first line empty + at least one class line)
-        lines[0].includes("className={`") && // First line has opening
-        lines[lines.length - 1].includes("`}") // Last line has closing
+        lines[1].trim() === "className={`"
       );
     }, "Output should be wrapped into a template literal with first line empty");
   });

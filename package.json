@@ -1,5 +1,5 @@
 {
-  "name": "tailwind-wrap-monorepo",
+  "name": "tailwind-wrap",
   "private": true,
   "workspaces": [
     "packages/*"

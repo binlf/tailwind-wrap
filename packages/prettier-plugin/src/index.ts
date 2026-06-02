@@ -4,6 +4,7 @@ import type {
   TemplateLiteral,
 } from "estree";
 import type { Parser, ParserOptions, Plugin } from "prettier";
+import util from "util";
 
 interface BaseNode extends BaseNodeWithoutComments {
   // these properties aren't included in the "default" estree AST Node spec
@@ -333,8 +334,12 @@ const plugin: Plugin = {
           throw new Error("Babel parser not available");
         }
         const ast = await babelParser.parse(text, options);
-        transformAst(ast, options);
         // console.log("AST(Babel):", JSON.stringify(ast, null, 2));
+        // console.log(
+        //   "AST(PRE): ",
+        //   util.inspect(ast, { depth: null, colors: true }),
+        // );
+        transformAst(ast, options);
         return ast;
       },
       astFormat: "estree",
